@@ -105,6 +105,10 @@ const desktopPackages: PackageGroup[] = [
       "avahi", "nss-mdns",
     ],
   },
+  {
+    category: "Security",
+    items: ["arch-audit", "informant", "audit", "aide"],
+  },
 ];
 
 const serverPackages: PackageGroup[] = [
@@ -121,10 +125,16 @@ const serverPackages: PackageGroup[] = [
     items: ["samba", "cockpit", "cockpit-file-sharing", "cockpit-storaged", "wsdd", "smartmontools"],
   },
   {
-    category: "Home automation",
+    category: "Smart Home & Dashboard",
     items: ["docker"],
   },
-  { category: "Dashboard", items: ["glance-bin", "librespeed-cli-bin"] },
+  {
+    category: "Security hardening",
+    items: [
+      "fail2ban", "crowdsec", "crowdsec-firewall-bouncer-nftables", "aide", "audit",
+      "arch-audit", "informant", "sqlite",
+    ],
+  },
   {
     category: "Networking & firewall",
     items: ["ufw", "openssh", "avahi", "nss-mdns"],
@@ -133,8 +143,8 @@ const serverPackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "ark", "fastfetch", "firefox", "git",
-      "partitionmanager", "7zip", "pacman-contrib", "python", "python-markdown", "python-pip",
-      "python-pipx",
+      "partitionmanager", "7zip", "wget", "unzip", "pacman-contrib", "python", "python-markdown",
+      "python-pip", "python-pipx",
     ],
   },
   {
@@ -169,6 +179,7 @@ const nodePackages: PackageGroup[] = [
     ],
   },
   { category: "Networking & firewall", items: ["ufw", "avahi", "nss-mdns"] },
+  { category: "Security", items: ["arch-audit", "informant", "audit", "aide"] },
 ];
 
 const ulwPackages: PackageGroup[] = [
@@ -212,6 +223,10 @@ const ulwPackages: PackageGroup[] = [
   {
     category: "Base system",
     items: ["sof-firmware"],
+  },
+  {
+    category: "Security",
+    items: ["arch-audit", "informant", "audit", "aide"],
   },
 ];
 
@@ -294,12 +309,12 @@ export default function KhionePage() {
                 body: "Samba handles file sharing, with wsdd making the server show up properly in Windows' Network browser. Cockpit adds a web GUI for shares, disks, and RAID arrays, with smartmontools watching disk health.",
               },
               {
-                title: "Dashboard",
-                body: "Glance runs on :8080 - weather, news, and server stats, but also a genuinely custom-built finances page with bank sync and budget tracking, plus meal-planning widgets, all driven by small systemd-timer scripts.",
+                title: "Dashboard & Smart Home",
+                body: "Home Assistant runs containerised on :8123, doing double duty as both smart-home control (with support for a Zigbee coordinator dongle) and the dashboard itself - seven native custom panels for weather, server stats, plants, meals, security, and more. No separate dashboard server, and its data lives outside the container so it survives reinstalls.",
               },
               {
-                title: "Smart Home",
-                body: "Home Assistant runs containerised on :8123 for smart-home control, with support for a Zigbee coordinator dongle. Its data lives outside the container, so it survives reinstalls.",
+                title: "Security Hardening",
+                body: "SSH, fail2ban, and CrowdSec guard the perimeter, AIDE and auditd watch for tampering, and Quad9's filtered DNS blocks known-malicious domains at the network level - all wired in and running from first boot.",
               },
               {
                 title: "Remote Access",
@@ -323,13 +338,13 @@ export default function KhionePage() {
             terminal: "kitty",
             size: "~5.6 GB",
             packages: nodePackages,
-            intro: "Node is... minimal. Its entire job is to boot straight into a kiosk \
-              pointed at the Server's dashboard - and it shares the same ufw firewall \
-              baseline as the other editions. It's theme is pretty cute though.",
+            intro: "Node is... minimal. Its entire job is to show the Server's dashboard \
+              on a dedicated screen - and it shares the same ufw firewall baseline as the \
+              other editions. It's theme is pretty cute though.",
             topics: [
               {
-                title: "Boot Sequence",
-                body: "Boots into a KDE Plasma session and opens Firefox straight to the Glance dashboard hosted by Khione Server - no manual steps.",
+                title: "First Boot",
+                body: "Boots into a plain KDE Plasma session. One quick manual step and you're set: open Firefox, point it at the Server's dashboard, and pin it as your homepage so it's there on every login.",
               },
               {
                 title: "Always On",
