@@ -53,7 +53,7 @@ const desktopPackages: PackageGroup[] = [
   {
     category: "Gaming",
     items: [
-      "steam", "gamescope", "unityhub", "adwsteamgtk", "proton-vpn-gtk-app", "protontricks",
+      "steam", "gamescope", "unityhub", "millennium", "proton-vpn-gtk-app", "protontricks",
       "prismlauncher",
     ],
   },
@@ -61,7 +61,7 @@ const desktopPackages: PackageGroup[] = [
     category: "Creative & media",
     items: [
       "krita", "godot", "obs-studio", "audacity", "elisa", "blender", "kdenlive", "libreoffice",
-      "gwenview", "mpv", "darktable", "anki", "gimp", "inkscape", "hayase-desktop-bin",
+      "gwenview", "mpv", "darktable", "anki", "gimp", "inkscape", "hayase-desktop-bin", "kamoso",
     ],
   },
   {
@@ -127,6 +127,10 @@ const serverPackages: PackageGroup[] = [
   {
     category: "Smart Home & Dashboard",
     items: ["docker"],
+  },
+  {
+    category: "Photos & backups",
+    items: ["docker-compose", "restic", "etckeeper"],
   },
   {
     category: "Security hardening",
@@ -276,7 +280,7 @@ export default function KhionePage() {
               },
               {
                 title: "Desktop Polish",
-                body: "KDE Plasma, heavily customised with multiple themes and preset widgets, plus printing and scanning via CUPS and SANE, and Wacom tablet drivers out of the box.",
+                body: "KDE Plasma, heavily customised with multiple themes and preset widgets - with Steam, Discord, and Spotify themed in Catppuccin Mocha to match - plus printing and scanning via CUPS and SANE, and Wacom tablet drivers out of the box.",
               },
             ],
           }}
@@ -303,6 +307,14 @@ export default function KhionePage() {
               {
                 title: "Media",
                 body: "Plex Media Server is installed and enabled from first boot - point it at a library and it's straight into transcoding and streaming.",
+              },
+              {
+                title: "Photos",
+                body: "Immich runs containerised on :2283 (LAN only) as a self-hosted photo and video library, with its data kept outside the container so it survives reinstalls.",
+              },
+              {
+                title: "Off-site Backups",
+                body: "A daily restic job ships /etc, Home Assistant, and the Immich library off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
               },
               {
                 title: "File Sharing",
