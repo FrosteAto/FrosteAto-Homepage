@@ -1,7 +1,16 @@
 api_platform:
-    title: Hello API Platform
+    title: frosteato.com API
     version: 1.0.0
+    # Read-only (GET operations only) and reached only by the frontend's
+    # server-side rendering over the Docker network - Caddy doesn't route
+    # /api publicly. No docs, entrypoint or UIs: nothing to map for a stranger.
+    enable_docs: false
+    enable_entrypoint: false
+    enable_swagger: false
+    enable_swagger_ui: false
+    enable_re_doc: false
+    enable_scalar: false
     defaults:
-        stateless: false
+        stateless: true
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
