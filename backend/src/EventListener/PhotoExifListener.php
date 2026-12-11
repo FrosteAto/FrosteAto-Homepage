@@ -6,20 +6,21 @@ use App\Entity\Camera;
 use App\Entity\Photo;
 use App\Repository\CameraRepository;
 use App\Service\PhotoExifReader;
-use App\Service\PhotoGpsStripper;
+use App\Service\PhotoMetadataStripper;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
 use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Events;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 
-#[AsEntityListener(event: Events::prePersist, method: 'prePersist', entity: Photo::class)]
+// Priority: must strip the original before PhotoThumbnailListener copies it.
+#[AsEntityListener(event: Events::prePersist, method: 'prePersist', entity: Photo::class, priority: 10)]
 class PhotoExifListener
 {
     public function __construct(
         private readonly PhotoExifReader $exifReader,
         private readonly CameraRepository $cameraRepository,
-        private readonly PhotoGpsStripper $gpsStripper,
+        private readonly PhotoMetadataStripper $metadataStripper,
         #[Target('photos.storage')] private readonly FilesystemOperator $storage,
     ) {
     }
@@ -54,10 +55,11 @@ class PhotoExifListener
         $photo->setIso($this->exifReader->detectIso($exif));
         $photo->setFocalLength($this->exifReader->detectFocalLength($exif));
 
-        $this->stripGpsData($photo);
+        // Last: everything the site shows has been read from the EXIF above.
+        $this->stripMetadata($photo);
     }
 
-    private function stripGpsData(Photo $photo): void
+    private function stripMetadata(Photo $photo): void
     {
         $imageName = $photo->getImageName();
         if (null === $imageName) {
@@ -66,7 +68,7 @@ class PhotoExifListener
 
         try {
             $original = $this->storage->read($imageName);
-            $stripped = $this->gpsStripper->strip($original);
+            $stripped = $this->metadataStripper->strip($original);
 
             if ($stripped !== $original) {
                 $this->storage->write($imageName, $stripped);
@@ -74,12 +76,12 @@ class PhotoExifListener
         } catch (\Throwable) {
             // Same defensive stance as EXIF reading itself: an unreadable
             // or unwritable file must never block the upload. The photo
-            // just won't be marked as GPS-checked, so a later backfill
-            // run will pick it up.
+            // just won't be marked as stripped, so a later backfill run
+            // will pick it up.
             return;
         }
 
-        $photo->setGpsStrippedAt(new \DateTimeImmutable());
+        $photo->setMetadataStrippedAt(new \DateTimeImmutable());
     }
 
     private function applyCameraName(Photo $photo, array $exif, PrePersistEventArgs $args): void

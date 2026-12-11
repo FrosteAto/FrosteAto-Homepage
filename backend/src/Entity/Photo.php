@@ -107,19 +107,19 @@ class Photo
     private ?\DateTimeImmutable $thumbnailGeneratedAt = null;
 
     /**
-     * Set once a stripping pass has removed any GPS location data from
-     * this photo's original file in `photos.storage` (see
-     * PhotoGpsStripper, PhotoExifListener). Null means it hasn't been
-     * processed yet - either it predates this feature, or a backfill run
-     * hasn't reached it. Means "checked", not "GPS was found": it's set
-     * the same way whether or not the file actually had GPS data.
+     * Set once a stripping pass has removed identifying metadata (GPS,
+     * serial numbers, maker notes, XMP...) from this photo's original file
+     * in `photos.storage` (see PhotoMetadataStripper, PhotoExifListener).
+     * Null means it hasn't been processed yet - either it predates the
+     * current stripper, or a backfill run hasn't reached it. Means
+     * "processed", not "metadata was found".
      *
      * Deliberately not in any serializer group - a null here on the public
      * API would be a ready-made index of exactly the photos most likely to
-     * still be leaking location data. Admin-only bookkeeping.
+     * still be leaking metadata. Admin-only bookkeeping.
      */
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $gpsStrippedAt = null;
+    private ?\DateTimeImmutable $metadataStrippedAt = null;
 
     #[ORM\Column]
     #[Groups(['photo:read'])]
@@ -296,14 +296,14 @@ class Photo
         return $this;
     }
 
-    public function getGpsStrippedAt(): ?\DateTimeImmutable
+    public function getMetadataStrippedAt(): ?\DateTimeImmutable
     {
-        return $this->gpsStrippedAt;
+        return $this->metadataStrippedAt;
     }
 
-    public function setGpsStrippedAt(?\DateTimeImmutable $gpsStrippedAt): static
+    public function setMetadataStrippedAt(?\DateTimeImmutable $metadataStrippedAt): static
     {
-        $this->gpsStrippedAt = $gpsStrippedAt;
+        $this->metadataStrippedAt = $metadataStrippedAt;
 
         return $this;
     }

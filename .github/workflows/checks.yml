@@ -52,3 +52,4 @@ jobs:
       # match - the closest thing to a smoke test this project has, since there's
       # no unit/integration test suite.
       - run: php bin/console lint:container
+      - run: php tests/check-photo-metadata-stripper.php

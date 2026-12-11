@@ -2,8 +2,10 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Photo;
 use App\Repository\PhotoRepository;
-use App\Service\PhotoGpsStripper;
+use App\Service\PhotoExifReader;
+use App\Service\PhotoMetadataStripper;
 use App\Service\PhotoThumbnailGenerator;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Flysystem\FilesystemOperator;
@@ -22,7 +24,8 @@ class PhotoGpsBackfillController extends AbstractController
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly PhotoRepository $photoRepository,
-        private readonly PhotoGpsStripper $gpsStripper,
+        private readonly PhotoMetadataStripper $metadataStripper,
+        private readonly PhotoExifReader $exifReader,
         private readonly PhotoThumbnailGenerator $thumbnailGenerator,
         #[Target('photos.storage')] private readonly FilesystemOperator $storage,
     ) {
@@ -32,14 +35,14 @@ class PhotoGpsBackfillController extends AbstractController
     public function index(): Response
     {
         return $this->render('admin/photo_gps_backfill.html.twig', [
-            'missing' => $this->photoRepository->count(['gpsStrippedAt' => null]),
+            'missing' => $this->photoRepository->count(['metadataStrippedAt' => null]),
             'total' => $this->photoRepository->count([]),
         ]);
     }
 
     /**
      * Same two-mode shape as the thumbnail backfill: "missing" (default)
-     * only touches photos never checked for GPS data; "all" re-checks
+     * only touches photos not yet stripped; "all" re-strips
      * everything, oldest first via afterId paging, for re-running after a
      * fix to the stripping logic itself.
      */
@@ -63,7 +66,7 @@ class PhotoGpsBackfillController extends AbstractController
                 ->getResult();
         } else {
             $photos = $this->photoRepository->findBy(
-                ['gpsStrippedAt' => null],
+                ['metadataStrippedAt' => null],
                 ['id' => 'ASC'],
                 self::BATCH_SIZE,
             );
@@ -75,8 +78,10 @@ class PhotoGpsBackfillController extends AbstractController
             $imageName = $photo->getImageName();
             if (null !== $imageName) {
                 try {
+                    $this->captureMissingExifFields($photo);
+
                     $original = $this->storage->read($imageName);
-                    $stripped = $this->gpsStripper->strip($original);
+                    $stripped = $this->metadataStripper->strip($original);
                     if ($stripped !== $original) {
                         $this->storage->write($imageName, $stripped);
                     }
@@ -94,13 +99,13 @@ class PhotoGpsBackfillController extends AbstractController
                     // thumbnail is still stale from before.
                     //
                     // generate() never throws - it swallows every failure
-                    // and returns false - so gpsStrippedAt is only set once
-                    // it (or the absence of a thumbnail to worry about)
-                    // confirms nothing GPS-bearing is left publicly
+                    // and returns false - so metadataStrippedAt is only set
+                    // once it (or the absence of a thumbnail to worry about)
+                    // confirms nothing metadata-bearing is left publicly
                     // reachable. Setting it unconditionally here would
                     // silently reopen this exact bug on a transient
                     // thumbnail-storage failure: the photo would be marked
-                    // "checked" while a stale, GPS-bearing thumbnail stayed
+                    // "stripped" while a stale, metadata-bearing thumbnail stayed
                     // live at its own URL, with no future run ever
                     // retrying it.
                     $thumbnailOk = true;
@@ -112,11 +117,11 @@ class PhotoGpsBackfillController extends AbstractController
                     }
 
                     if ($thumbnailOk) {
-                        $photo->setGpsStrippedAt(new \DateTimeImmutable());
+                        $photo->setMetadataStrippedAt(new \DateTimeImmutable());
                         ++$succeeded;
                     }
                 } catch (\Throwable) {
-                    // Left with gpsStrippedAt still null - falls back into
+                    // Left with metadataStrippedAt still null - falls back into
                     // the next "missing" run, same as a thumbnail failure.
                 }
             }
@@ -130,5 +135,30 @@ class PhotoGpsBackfillController extends AbstractController
             'succeeded' => $succeeded,
             'lastId' => $lastId,
         ]);
+    }
+
+    /**
+     * Stripping deletes the EXIF for good, so first copy in anything the
+     * site shows that this photo is still missing. Fill-only: a value that's
+     * already set (e.g. corrected by hand) is never touched.
+     */
+    private function captureMissingExifFields(Photo $photo): void
+    {
+        $exif = $this->exifReader->readExif($photo->getImageName());
+        if (null === $exif) {
+            return;
+        }
+
+        if (null === $photo->getTakenAt()) {
+            $photo->setTakenAt($this->exifReader->detectTakenAt($exif));
+        }
+
+        if (null === $photo->getAperture() && null === $photo->getShutterSpeed()
+            && null === $photo->getIso() && null === $photo->getFocalLength()) {
+            $photo->setAperture($this->exifReader->detectAperture($exif));
+            $photo->setShutterSpeed($this->exifReader->detectShutterSpeed($exif));
+            $photo->setIso($this->exifReader->detectIso($exif));
+            $photo->setFocalLength($this->exifReader->detectFocalLength($exif));
+        }
     }
 }
