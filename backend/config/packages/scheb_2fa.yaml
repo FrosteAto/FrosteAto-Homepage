@@ -1,0 +1,16 @@
+# See the configuration reference at https://symfony.com/bundles/SchebTwoFactorBundle/current/configuration.html
+scheb_two_factor:
+    security_tokens:
+        - Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken
+        - Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken
+    totp:
+        enabled: true
+        issuer: '%app.site_domain%'
+        # Accept a code up to 10s into the next 30s window, so one typed just
+        # before it rolls over still works.
+        leeway: 10
+        template: security/2fa.html.twig
+    # A code that already worked can't be replayed (shoulder-surfed or
+    # relayed by a phishing page) while it's still valid.
+    code_reuse_cache: cache.app
+    code_reuse_cache_duration: 90

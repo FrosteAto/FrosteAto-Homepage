@@ -302,5 +302,6 @@ run_migrations
 info 'Setup complete.'
 info 'Next steps:'
 info '  1. Create an admin user for the /admin panel:'
-info '       cd backend && php bin/console app:create-admin-user you@example.com a-strong-password'
+info '       cd backend && php bin/console app:create-admin-user you@example.com'
+info '       cd backend && php bin/console app:admin-totp you@example.com'
 info '  2. Start the apps - see "Run it" in README.md.'

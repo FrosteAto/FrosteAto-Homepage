@@ -1,0 +1,8 @@
+# Under /admin so access_control and the admin-only Caddy host cover them.
+2fa_login:
+    path: /admin/2fa
+    defaults:
+        _controller: "scheb_two_factor.form_controller::form"
+
+2fa_login_check:
+    path: /admin/2fa_check

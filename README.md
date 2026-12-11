@@ -55,8 +55,13 @@ The one thing the script can't do for you, since it needs a real email and passw
 
 ```bash
 cd backend
-php bin/console app:create-admin-user you@example.com a-strong-password
+php bin/console app:create-admin-user you@example.com   # prompts for the password, hidden
+php bin/console app:admin-totp you@example.com          # prints a key for your authenticator app
 ```
+
+Login always needs two-factor: an account without `app:admin-totp` set up is
+refused even with the right password. Re-run `app:admin-totp` any time to
+reset it (e.g. a lost phone) - the old authenticator entry stops working.
 
 ### 4. Run it
 

@@ -1,0 +1,21 @@
+{% extends 'security/login.html.twig' %}
+
+{% block content %}
+<form method="post" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}">
+    <h1>{{ site_domain }} admin</h1>
+
+    {% if authenticationError %}
+        <div class="error">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</div>
+    {% endif %}
+
+    <label for="_auth_code">Code from your authenticator app</label>
+    <input type="text" name="{{ authCodeParameterName }}" id="_auth_code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required autofocus>
+
+    {% if isCsrfProtectionEnabled %}
+        <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+    {% endif %}
+
+    <button type="submit">Verify</button>
+    <a class="cancel" href="{{ logoutPath }}">Cancel</a>
+</form>
+{% endblock %}

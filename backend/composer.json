@@ -14,6 +14,8 @@
         "easycorp/easyadmin-bundle": "^5.5",
         "fileeye/pel": "^0.12.1",
         "league/flysystem-bundle": "^3.7.1",
+        "scheb/2fa-bundle": "^8.9",
+        "scheb/2fa-totp": "^8.9",
         "symfony/console": "8.1.*",
         "symfony/dotenv": "8.1.*",
         "symfony/expression-language": "8.2.*",

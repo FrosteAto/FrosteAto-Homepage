@@ -87,6 +87,13 @@
             opacity: 0.9;
         }
 
+        .cancel {
+            display: block;
+            margin-top: 1rem;
+            font-size: .875rem;
+            color: var(--color-rust);
+        }
+
         .error {
             color: var(--color-rust);
             font-size: .875rem;
@@ -95,6 +102,7 @@
     </style>
 </head>
 <body>
+{% block content %}
 <form method="post">
     <h1>{{ site_domain }} admin</h1>
 
@@ -112,5 +120,6 @@
 
     <button type="submit">Sign in</button>
 </form>
+{% endblock %}
 </body>
 </html>
