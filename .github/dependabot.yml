@@ -4,6 +4,9 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    # Let a release age a week first: hijacked packages are usually pulled within days.
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types:
@@ -14,6 +17,9 @@ updates:
     directory: "/backend"
     schedule:
       interval: "weekly"
+    # Let a release age a week first: hijacked packages are usually pulled within days.
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types:
@@ -24,13 +30,22 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    # Let a release age a week first: hijacked packages are usually pulled within days.
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "docker"
     directory: "/backend"
     schedule:
       interval: "weekly"
+    # Let a release age a week first: hijacked packages are usually pulled within days.
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    # Let a release age a week first: hijacked packages are usually pulled within days.
+    cooldown:
+      default-days: 7
