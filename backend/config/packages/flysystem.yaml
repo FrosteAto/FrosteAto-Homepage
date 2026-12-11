@@ -5,7 +5,8 @@
 # with no custom streaming controller needed. Once a DigitalOcean Spaces
 # bucket exists (ROADMAP.md Phase 2), swap the adapter to 'aws' with an
 # S3Client service pointed at the Spaces endpoint (its CDN serves the files
-# instead) - league/flysystem-aws-s3-v3 is already installed for that.
+# instead) - add league/flysystem-aws-s3-v3 back for that (removed until it is needed:
+# it was pulling in the whole AWS SDK and Guzzle for nothing).
 flysystem:
     storages:
         photos.storage:
