@@ -39,7 +39,7 @@ class ApiRateLimitSubscriber
         }
 
         $clientIp = $request->getClientIp();
-        if (null === $clientIp || IpUtils::isPrivateIp($clientIp)) {
+        if (null === $clientIp || IpUtils::checkIp($clientIp, IpUtils::PRIVATE_RANGES)) {
             // Server-side rendering calls the backend directly over the
             // Docker network (INTERNAL_API_URL in frontend/src/lib/api.ts),
             // bypassing Caddy entirely - every legitimate page load's API
