@@ -1,7 +1,18 @@
+# Applied to every service: no privilege gain inside containers, capped logs.
+x-defaults: &defaults
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
 services:
   postgres:
     image: postgres:16-alpine
-    restart: unless-stopped
+    <<: *defaults
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -15,8 +26,9 @@ services:
       retries: 5
 
   backend:
-    image: ghcr.io/frosteato/0brien-backend:latest
-    restart: unless-stopped
+    # IMAGE_TAG is the commit being deployed (set by infra/deploy.sh).
+    image: ghcr.io/frosteato/0brien-backend:${IMAGE_TAG:-latest}
+    <<: *defaults
     environment:
       APP_ENV: prod
       APP_SECRET: ${APP_SECRET}
@@ -31,8 +43,8 @@ services:
         condition: service_healthy
 
   frontend:
-    image: ghcr.io/frosteato/0brien-frontend:latest
-    restart: unless-stopped
+    image: ghcr.io/frosteato/0brien-frontend:${IMAGE_TAG:-latest}
+    <<: *defaults
     environment:
       API_URL: https://${SITE_DOMAIN}
       INTERNAL_API_URL: http://backend:8000
@@ -41,7 +53,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    restart: unless-stopped
+    <<: *defaults
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN}
     ports:
