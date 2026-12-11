@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import PhotoGrid from "@/components/PhotoGrid";
 import { getPhotos } from "@/lib/api";
 
@@ -19,6 +20,9 @@ export default async function PhotoTagPage({
 }) {
   const { slug } = await params;
   const photos = await getPhotos({ tagSlug: slug });
+  // Tag links only ever come from a photo's own tags, so an empty result
+  // means a made-up slug - answer 404 rather than a soft-200 empty page.
+  if (photos.length === 0) notFound();
 
   return (
     <main className="mx-auto flex w-full max-w-page flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
@@ -31,11 +35,7 @@ export default async function PhotoTagPage({
         </h1>
       </div>
 
-      {photos.length === 0 ? (
-        <p className="text-fg/60">No photos tagged #{slug} yet.</p>
-      ) : (
-        <PhotoGrid photos={photos} />
-      )}
+      <PhotoGrid photos={photos} />
     </main>
   );
 }

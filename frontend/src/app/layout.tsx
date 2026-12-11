@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
@@ -43,11 +42,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
-        <Script
-          src="https://kit.fontawesome.com/787a4a31b3.js"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
         <Nav />
         <PageTransition>{children}</PageTransition>
         <Footer year={new Date().getFullYear()} />

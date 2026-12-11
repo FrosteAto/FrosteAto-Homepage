@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   // needs into .next/standalone, so the runtime image doesn't need
   // node_modules or the source tree at all. See ROADMAP.md Phase 6.
   output: "standalone",
+  // Don't advertise the framework in an X-Powered-By header.
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       new URL("http://localhost:8000/media/photos/**"),
