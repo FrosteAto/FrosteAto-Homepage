@@ -80,7 +80,12 @@ class PhotoBulkUploadController extends AbstractController
                         throw new \RuntimeException('Not a readable image file');
                     }
 
-                    $extension = $file->guessExtension() ?? $file->getClientOriginalExtension();
+                    // From the file's content, never the client's name: the extension
+                    // decides how the web server serves it.
+                    $extension = $file->guessExtension();
+                    if (!\in_array($extension, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+                        throw new \RuntimeException('Only JPEG, PNG, WebP or GIF images are accepted');
+                    }
                     $newFilename = bin2hex(random_bytes(16)).'.'.$extension;
 
                     $this->storage->write($newFilename, $file->getContent());
