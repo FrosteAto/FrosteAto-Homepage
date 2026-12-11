@@ -1,0 +1,10 @@
+[Unit]
+Description=Off-site backup of the site (restic -> rsync.net)
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+# A first full backup of every photo can take far longer than the default.
+TimeoutStartSec=0
+ExecStart=/usr/local/bin/0brien-backup

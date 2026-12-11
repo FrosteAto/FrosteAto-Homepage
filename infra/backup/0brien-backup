@@ -1,0 +1,45 @@
+#!/bin/bash
+# Nightly off-site backup (restic -> rsync.net, encrypted before it leaves):
+# a database dump, every uploaded image, .env, the compose files, and Caddy's
+# certificates. Configured by infra/backup/setup.sh.
+#
+# Restore, on a fresh droplet with Docker and this config:
+#   restic restore latest --target /   (with the same RESTIC_* settings)
+#   docker compose up -d postgres
+#   docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /var/lib/0brien-backup/db.sql
+#   docker compose up -d
+set -uo pipefail
+
+CONF=/etc/0brien-backup
+DIR=/opt/0brien
+DUMP_DIR=/var/lib/0brien-backup
+VOLUMES=(backend_media backend_media_thumbnails backend_media_music_covers backend_media_recipes caddy_data)
+
+# shellcheck disable=SC1091
+source "$CONF/repo.env" # sets RESTIC_REPOSITORY
+export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE="$CONF/restic-password"
+sftp="ssh -i $CONF/id_ed25519 -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -s sftp"
+r() { restic -o sftp.command="$sftp" "$@"; }
+
+cd "$DIR" || exit 1
+install -d -m 700 "$DUMP_DIR"
+
+# A consistent dump, not the live data directory (which can be mid-write).
+# shellcheck disable=SC2016 # expanded inside the container
+if ! docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' >"$DUMP_DIR/db.sql.new"; then
+    echo "pg_dump failed; not backing up a broken dump" >&2
+    exit 1
+fi
+mv "$DUMP_DIR/db.sql.new" "$DUMP_DIR/db.sql"
+
+sources=("$DIR" "$DUMP_DIR")
+for v in "${VOLUMES[@]}"; do
+    if ! path=$(docker volume inspect -f '{{.Mountpoint}}' "0brien_$v"); then
+        echo "volume 0brien_$v not found" >&2
+        exit 1
+    fi
+    sources+=("$path")
+done
+
+r backup "${sources[@]}" --exclude '*.log' --exclude '*.log.gz' --tag nightly || exit 1
+r forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune

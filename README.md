@@ -218,6 +218,8 @@ single DigitalOcean droplet. GitHub Actions builds and pushes images to
 GHCR on every push to `main`, tagged with the commit, then deploys over SSH
 with a key that can only run `infra/deploy.sh` (it deploys a commit only if
 it's on `main`). One-time droplet setup: see the top of `infra/droplet-setup.sh`.
+Nightly encrypted off-site backups (database, uploads, `.env`, certificates)
+go to rsync.net with restic: see the top of `infra/backup/setup.sh`.
 
 In production the admin panel is at `https://admin.<domain>/admin` (it needs
 an `admin` DNS record pointing at the droplet). The public domain only serves
