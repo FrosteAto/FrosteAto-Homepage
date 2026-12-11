@@ -1,35 +1,69 @@
-{$SITE_DOMAIN}, www.{$SITE_DOMAIN} {
-	encode gzip zstd
-
+# Shared by every site below.
+(hardening) {
+	encode zstd gzip
+	# TLS 1.3 only: it's the version with post-quantum key exchange (X25519MLKEM768).
+	tls {
+		protocols tls1.3
+	}
 	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
 		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "DENY"
-		Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://kit.fontawesome.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data: https://kit.fontawesome.com https://ka-f.fontawesome.com; connect-src 'self' https://ka-f.fontawesome.com"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-X-Powered-By
+	}
+}
+
+{$SITE_DOMAIN} {
+	import hardening
+
+	log {
+		output file /data/access.log {
+			roll_size 50MiB
+			roll_keep 10
+		}
+		format json
 	}
 
-	handle /api/* {
-		reverse_proxy backend:8000
+	# Nothing on the public site accepts uploads.
+	request_body {
+		max_size 1MB
 	}
 
-	handle /admin* {
-		reverse_proxy backend:8000
-	}
-
+	# The API and admin aren't reachable here: the frontend talks to
+	# backend:8000 directly, and the admin lives on admin.{$SITE_DOMAIN}.
 	handle /media/* {
-		reverse_proxy backend:8000
-	}
-
-	handle /fonts/* {
-		reverse_proxy backend:8000
-	}
-
-	handle /bundles/* {
 		reverse_proxy backend:8000
 	}
 
 	handle {
 		reverse_proxy frontend:3000
 	}
+}
+
+www.{$SITE_DOMAIN} {
+	import hardening
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# Admin on its own origin, so a script on the public site can't read or drive it.
+# No body limit here: the backend's nginx limit governs photo uploads.
+admin.{$SITE_DOMAIN} {
+	import hardening
+	header X-Robots-Tag "noindex, nofollow"
+
+	log {
+		output file /data/admin-access.log {
+			roll_size 50MiB
+			roll_keep 10
+		}
+		format json
+	}
+
+	reverse_proxy backend:8000
 }

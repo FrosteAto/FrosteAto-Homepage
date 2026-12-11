@@ -210,9 +210,15 @@ pages so new content appears without a redeploy.
 [Doctrine ORM](https://www.doctrine-project.org) over PostgreSQL,
 [EasyAdmin](https://symfony.com/bundles/EasyAdminBundle) for the content
 admin panel, and [Flysystem](https://flysystem.thephpleague.com) abstracting
-photo storage (local disk today, swappable to S3-compatible object storage).
+photo storage (local disk).
 
 **Deployment** - Both apps are containerized with Docker and served behind
 [Caddy](https://caddyserver.com) (automatic HTTPS via Let's Encrypt) on a
 single DigitalOcean droplet. GitHub Actions builds and pushes images to
 GHCR on every push to `main`, then deploys over SSH.
+
+In production the admin panel is at `https://admin.<domain>/admin` (it needs
+an `admin` DNS record pointing at the droplet). The public domain only serves
+the site and `/media`; the API is reachable only from inside the Docker
+network. Uploaded images have their identifying metadata (GPS, serial
+numbers, maker notes) stripped on upload; only the EXIF orientation is kept.
