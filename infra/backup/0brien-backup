@@ -1,5 +1,5 @@
 #!/bin/bash
-# Nightly off-site backup (restic -> rsync.net, encrypted before it leaves):
+# Nightly off-site backup (restic over SFTP, encrypted before it leaves):
 # a database dump, every uploaded image, .env, the compose files, and Caddy's
 # certificates. Configured by infra/backup/setup.sh.
 #
@@ -16,9 +16,10 @@ DUMP_DIR=/var/lib/0brien-backup
 VOLUMES=(backend_media backend_media_thumbnails backend_media_music_covers backend_media_recipes caddy_data)
 
 # shellcheck disable=SC1091
-source "$CONF/repo.env" # sets RESTIC_REPOSITORY
+source "$CONF/repo.env" # sets RESTIC_REPOSITORY, SFTP_TARGET (user@host), SFTP_PORT
 export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE="$CONF/restic-password"
-sftp="ssh -i $CONF/id_ed25519 -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -s sftp"
+# restic runs this as-is, so it must name the host itself.
+sftp="ssh -i $CONF/id_ed25519 -p $SFTP_PORT -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes $SFTP_TARGET -s sftp"
 r() { restic -o sftp.command="$sftp" "$@"; }
 
 cd "$DIR" || exit 1

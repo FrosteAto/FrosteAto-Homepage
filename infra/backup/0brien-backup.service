@@ -1,5 +1,5 @@
 [Unit]
-Description=Off-site backup of the site (restic -> rsync.net)
+Description=Off-site backup of the site (restic over SFTP)
 Wants=network-online.target
 After=network-online.target docker.service
 
