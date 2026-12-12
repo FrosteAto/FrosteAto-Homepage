@@ -65,5 +65,9 @@ admin.{$SITE_DOMAIN} {
 		format json
 	}
 
+	# The admin panel doesn't use the API; the public site reaches it internally.
+	@api path /api /api/*
+	respond @api 404
+
 	reverse_proxy backend:8000
 }
