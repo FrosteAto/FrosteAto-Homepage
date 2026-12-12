@@ -5,6 +5,7 @@
 #   scp -r infra/backup root@<droplet>:/root/
 #   ssh -t root@<droplet> 'bash /root/backup/setup.sh <user> <host> [port]'
 #
+# See README.md in this folder for the whole walkthrough, including restores.
 # Hetzner Storage Box: port 23. rsync.net: port 22 (the default).
 # Safe to re-run: keeps the existing key, password and repository.
 set -euo pipefail
@@ -23,7 +24,10 @@ install -d -m 700 "$CONF"
 if [[ ! -f $CONF/id_ed25519 ]]; then
     ssh-keygen -q -t ed25519 -N '' -C 0brien-backup -f "$CONF/id_ed25519"
 fi
-echo "This server's backup key (add it to the backup host if it isn't already):"
+echo "This server's backup key. Add it to the backup host if it isn't already."
+echo "Hetzner: in a second terminal on this server, run (it asks for the box's password):"
+echo "  cat $CONF/id_ed25519.pub | ssh -p $port $user@$host install-ssh-key"
+echo "rsync.net: paste it into their account manager."
 echo
 cat "$CONF/id_ed25519.pub"
 echo
@@ -40,8 +44,15 @@ read -r -p "Does it match? [y/N]: " ok
 mv "$CONF/known_hosts.new" "$CONF/known_hosts"
 
 if [[ ! -f $CONF/restic-password ]]; then
+    echo "Restoring onto a new server? Paste your saved restic password."
+    read -r -s -p "Setting up for the first time? Just press Enter: " pw
+    echo
     # Never rotated: it encrypts everything already in the repository.
-    (umask 077 && openssl rand -base64 48 >"$CONF/restic-password")
+    if [[ -n $pw ]]; then
+        (umask 077 && printf '%s\n' "$pw" >"$CONF/restic-password")
+    else
+        (umask 077 && openssl rand -base64 48 >"$CONF/restic-password")
+    fi
 fi
 cat >"$CONF/repo.env" <<ENV
 RESTIC_REPOSITORY=sftp:$user@$host:0brien-backup
@@ -54,8 +65,10 @@ install -m 755 "$HERE/0brien-backup" "$HERE/0brien-restic" /usr/local/bin/
 install -m 644 "$HERE/0brien-backup.service" "$HERE/0brien-backup.timer" /etc/systemd/system/
 if 0brien-restic cat config >/dev/null 2>&1; then
     echo "Repository exists, reusing it."
-else
-    0brien-restic init
+elif ! 0brien-restic init; then
+    echo "Couldn't create the repository. If one already exists there, the restic" >&2
+    echo "password is wrong: delete $CONF/restic-password and run this again." >&2
+    exit 1
 fi
 
 systemctl daemon-reload

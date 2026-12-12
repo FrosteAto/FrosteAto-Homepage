@@ -1,13 +1,7 @@
 #!/bin/bash
 # Nightly off-site backup (restic over SFTP, encrypted before it leaves):
 # a database dump, every uploaded image, .env, the compose files, and Caddy's
-# certificates. Configured by infra/backup/setup.sh.
-#
-# Restore, on a fresh droplet with Docker and this config:
-#   0brien-restic restore latest --target /
-#   docker compose up -d postgres
-#   docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /var/lib/0brien-backup/db.sql
-#   docker compose up -d
+# certificates. Configured by setup.sh; restores are in README.md here.
 set -uo pipefail
 
 DIR=/opt/0brien

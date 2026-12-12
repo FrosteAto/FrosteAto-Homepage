@@ -219,8 +219,8 @@ GHCR on every push to `main`, tagged with the commit, then deploys over SSH
 with a key that can only run `infra/deploy.sh` (it deploys a commit only if
 it's on `main`). One-time droplet setup: see the top of `infra/droplet-setup.sh`.
 Nightly encrypted off-site backups (database, uploads, `.env`, certificates)
-go to an SFTP host (Hetzner Storage Box or rsync.net) with restic: see the top
-of `infra/backup/setup.sh`.
+go to a Hetzner Storage Box or rsync.net. How to set them up and restore from
+them: [infra/backup/README.md](infra/backup/README.md).
 `infra/crowdsec-setup.sh` adds CrowdSec, which bans IPs that brute-force SSH
 or probe the site.
 
