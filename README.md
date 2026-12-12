@@ -141,7 +141,7 @@ The admin colours live in `backend/public/admin/theme.css`.
 | Area | What's in place |
 |---|---|
 | HTTPS | TLS 1.3 only, with post-quantum key exchange (X25519MLKEM768). HSTS, an enforced Content-Security-Policy, no third-party scripts, and no headers revealing the server software |
-| Admin panel | On its own subdomain. Password plus TOTP two-factor, with lockouts after 5 failed tries per IP and per account |
+| Admin panel | On its own subdomain. Password plus TOTP two-factor, with lockouts after 5 failed tries per IP and per account. Signed-out visitors reach only the sign-in pages, and can send those at most 1 MB |
 | API | Read-only, and reachable only from inside the server's Docker network |
 | Uploads | File types are checked from the file's contents. Private metadata is stripped from images |
 | Server | SSH is key-only and post-quantum-only. The deploy key can run nothing but `infra/deploy.sh`. Automatic security updates, and CrowdSec bans for attacking IPs |

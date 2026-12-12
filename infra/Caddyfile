@@ -52,7 +52,6 @@ www.{$SITE_DOMAIN} {
 }
 
 # Admin on its own origin, so a script on the public site can't read or drive it.
-# No body limit here: the backend's nginx limit governs photo uploads.
 admin.{$SITE_DOMAIN} {
 	import hardening
 	header X-Robots-Tag "noindex, nofollow"
@@ -68,6 +67,25 @@ admin.{$SITE_DOMAIN} {
 	# The admin panel doesn't use the API; the public site reaches it internally.
 	@api path /api /api/*
 	respond @api 404
+
+	# Photo uploads can be 800 MB, and PHP reads a body into memory and onto
+	# disk before the app checks who sent it: one stranger's big POST could
+	# fill the server. So only the sign-in pages are open, with small bodies,
+	# and every other admin request must show a signed-in session first.
+	@locked {
+		path /admin /admin/*
+		not path /admin/login /admin/2fa /admin/2fa_check /admin/logout
+	}
+	forward_auth @locked backend:8000 {
+		uri /admin/session-check
+	}
+	@open not {
+		path /admin /admin/*
+		not path /admin/login /admin/2fa /admin/2fa_check /admin/logout
+	}
+	request_body @open {
+		max_size 1MB
+	}
 
 	reverse_proxy backend:8000
 }
