@@ -39,7 +39,8 @@ cscli console disable --all 2>/dev/null || true
 # Docker's published ports (80/443) bypass INPUT, so bans must also go in DOCKER-USER.
 bouncer=/etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml
 if ! grep -q '^ *- DOCKER-USER' "$bouncer"; then
-    sed -i 's/^\( *\)# *- DOCKER-USER/\1- DOCKER-USER/' "$bouncer"
+    # Drop only the '#', keeping the indentation the other list items use.
+    sed -i 's/^\( *\)#\( *- DOCKER-USER\)/\1\2/' "$bouncer"
 fi
 grep -q '^ *- DOCKER-USER' "$bouncer" || { echo "couldn't add DOCKER-USER to $bouncer; add it under iptables_chains by hand" >&2; exit 1; }
 mkdir -p /etc/systemd/system/crowdsec-firewall-bouncer.service.d
