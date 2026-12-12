@@ -1,0 +1,13 @@
+#!/bin/bash
+# restic with this server's backup settings, e.g.:
+#   0brien-restic snapshots          list backups
+#   0brien-restic ls latest          files in the newest one
+#   0brien-restic check              verify the repository
+#   0brien-restic restore latest --target /tmp/restore --include /var/lib/0brien-backup/db.sql
+set -euo pipefail
+CONF=/etc/0brien-backup
+# shellcheck disable=SC1091
+source "$CONF/repo.env" # sets RESTIC_REPOSITORY, SFTP_TARGET (user@host), SFTP_PORT
+export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE="$CONF/restic-password" RESTIC_CACHE_DIR=/var/cache/0brien-backup
+# restic runs this as-is, so it must name the host itself.
+exec restic -o sftp.command="ssh -i $CONF/id_ed25519 -p $SFTP_PORT -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes $SFTP_TARGET -s sftp" "$@"

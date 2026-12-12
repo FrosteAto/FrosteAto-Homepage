@@ -50,18 +50,14 @@ SFTP_PORT=$port
 ENV
 chmod 600 "$CONF/repo.env"
 
-# shellcheck disable=SC1091
-source "$CONF/repo.env"
-export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE="$CONF/restic-password"
-sftp="ssh -i $CONF/id_ed25519 -p $SFTP_PORT -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes $SFTP_TARGET -s sftp"
-if restic -o sftp.command="$sftp" cat config >/dev/null 2>&1; then
+install -m 755 "$HERE/0brien-backup" "$HERE/0brien-restic" /usr/local/bin/
+install -m 644 "$HERE/0brien-backup.service" "$HERE/0brien-backup.timer" /etc/systemd/system/
+if 0brien-restic cat config >/dev/null 2>&1; then
     echo "Repository exists, reusing it."
 else
-    restic -o sftp.command="$sftp" init
+    0brien-restic init
 fi
 
-install -m 755 "$HERE/0brien-backup" /usr/local/bin/0brien-backup
-install -m 644 "$HERE/0brien-backup.service" "$HERE/0brien-backup.timer" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now 0brien-backup.timer
 
@@ -72,3 +68,4 @@ echo
 cat "$CONF/restic-password"
 echo
 echo "Back up now: systemctl start 0brien-backup && journalctl -u 0brien-backup -n 20"
+echo "Check it:    0brien-restic snapshots"

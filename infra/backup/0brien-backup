@@ -4,23 +4,17 @@
 # certificates. Configured by infra/backup/setup.sh.
 #
 # Restore, on a fresh droplet with Docker and this config:
-#   restic restore latest --target /   (with the same RESTIC_* settings)
+#   0brien-restic restore latest --target /
 #   docker compose up -d postgres
 #   docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /var/lib/0brien-backup/db.sql
 #   docker compose up -d
 set -uo pipefail
 
-CONF=/etc/0brien-backup
 DIR=/opt/0brien
 DUMP_DIR=/var/lib/0brien-backup
 VOLUMES=(backend_media backend_media_thumbnails backend_media_music_covers backend_media_recipes caddy_data)
 
-# shellcheck disable=SC1091
-source "$CONF/repo.env" # sets RESTIC_REPOSITORY, SFTP_TARGET (user@host), SFTP_PORT
-export RESTIC_REPOSITORY RESTIC_PASSWORD_FILE="$CONF/restic-password"
-# restic runs this as-is, so it must name the host itself.
-sftp="ssh -i $CONF/id_ed25519 -p $SFTP_PORT -o UserKnownHostsFile=$CONF/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes $SFTP_TARGET -s sftp"
-r() { restic -o sftp.command="$sftp" "$@"; }
+r() { /usr/local/bin/0brien-restic "$@"; }
 
 cd "$DIR" || exit 1
 install -d -m 700 "$DUMP_DIR"
