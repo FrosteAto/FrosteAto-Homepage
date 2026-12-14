@@ -17,11 +17,11 @@
         "scheb/2fa-totp": "^8.9",
         "symfony/console": "8.1.*",
         "symfony/dotenv": "8.1.*",
-        "symfony/expression-language": "8.1.*",
+        "symfony/expression-language": "8.2.*",
         "symfony/flex": "^2.12",
         "symfony/framework-bundle": "8.1.*",
         "symfony/rate-limiter": "8.1.*",
-        "symfony/runtime": "8.1.*",
+        "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.1.*",
         "symfony/yaml": "8.1.*"
     },
