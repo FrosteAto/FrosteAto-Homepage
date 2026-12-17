@@ -25,3 +25,16 @@ flysystem:
             adapter: 'local'
             options:
                 directory: '%kernel.project_dir%/public/media/recipes'
+
+# Tests never touch public/media: each test kernel gets fresh, empty storages.
+when@test:
+    flysystem:
+        storages:
+            photos.storage:
+                adapter: 'memory'
+            photos_thumbnails.storage:
+                adapter: 'memory'
+            music_covers.storage:
+                adapter: 'memory'
+            recipes.storage:
+                adapter: 'memory'

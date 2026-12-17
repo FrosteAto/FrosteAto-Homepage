@@ -22,3 +22,9 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        # Expected 4xx responses in tests would otherwise print as errors.
+        logger:
+            class: Psr\Log\NullLogger

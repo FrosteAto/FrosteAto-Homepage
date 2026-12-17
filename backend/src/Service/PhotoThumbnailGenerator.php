@@ -72,8 +72,6 @@ class PhotoThumbnailGenerator
             return true;
         } catch (\Throwable) {
             return false;
-        } finally {
-            imagedestroy($image);
         }
     }
 
@@ -136,8 +134,6 @@ class PhotoThumbnailGenerator
             return $image;
         }
 
-        imagedestroy($image);
-
         return $rotated;
     }
 
@@ -159,12 +155,8 @@ class PhotoThumbnailGenerator
         // for exactly this, and doesn't have that problem.
         $resized = imagecreatetruecolor(self::MAX_WIDTH, $newHeight);
         if (!imagecopyresampled($resized, $image, 0, 0, 0, 0, self::MAX_WIDTH, $newHeight, $width, $height)) {
-            imagedestroy($resized);
-
             return $image;
         }
-
-        imagedestroy($image);
 
         return $resized;
     }

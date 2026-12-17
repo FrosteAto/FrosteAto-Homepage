@@ -192,7 +192,10 @@ set_backend_env() {
   ensure_env_value "$env_file" APP_SECRET "$(generate_secret)"
   ensure_env_value "$env_file" DATABASE_URL "\"${default_db}\""
 
-  info 'backend/.env.local is configured.'
+  # The test environment skips .env.local; Doctrine appends _test to the name.
+  ensure_env_value backend/.env.test.local DATABASE_URL "\"${default_db}\""
+
+  info 'backend/.env.local and backend/.env.test.local are configured.'
 }
 
 set_frontend_env() {
@@ -245,15 +248,20 @@ setup_database() {
     return
   fi
 
-  if sudo -iu postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='${DB_NAME}'" 2>/dev/null | grep -q 1; then
-    info "PostgreSQL database '${DB_NAME}' already exists."
-  elif sudo -iu postgres psql -c "CREATE DATABASE ${DB_NAME} OWNER ${DB_USER};" >/dev/null 2>&1; then
-    info "Created PostgreSQL database '${DB_NAME}'."
-  else
-    warn "Could not create PostgreSQL database '${DB_NAME}'."
-    warn "Create it yourself: sudo -iu postgres psql -c \"CREATE DATABASE ${DB_NAME} OWNER ${DB_USER};\""
-    return
-  fi
+  # The _test one is for the backend test suite (doctrine.yaml adds the
+  # suffix in the test environment); the role can't create databases itself.
+  local db
+  for db in "${DB_NAME}" "${DB_NAME}_test"; do
+    if sudo -iu postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='${db}'" 2>/dev/null | grep -q 1; then
+      info "PostgreSQL database '${db}' already exists."
+    elif sudo -iu postgres psql -c "CREATE DATABASE ${db} OWNER ${DB_USER};" >/dev/null 2>&1; then
+      info "Created PostgreSQL database '${db}'."
+    else
+      warn "Could not create PostgreSQL database '${db}'."
+      warn "Create it yourself: sudo -iu postgres psql -c \"CREATE DATABASE ${db} OWNER ${DB_USER};\""
+      return
+    fi
+  done
 }
 
 install_backend() {

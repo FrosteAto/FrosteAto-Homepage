@@ -88,7 +88,7 @@ flowchart TD
    It:
    - checks your PHP extensions, and prints the exact fix if one is off
    - creates `backend/.env.local` and `frontend/.env.local`
-   - creates the local database
+   - creates the local database, and a second one for the tests
    - installs the dependencies
    - runs the migrations
 3. **Create an admin user.** Two-factor login is required, so do both:
@@ -110,6 +110,15 @@ flowchart TD
 | Site | http://localhost:3000 |
 | Admin panel | http://localhost:8000/admin |
 | API | http://localhost:8000/api |
+
+## Tests
+
+```bash
+cd backend && php bin/phpunit   # needs PostgreSQL running; uses its own database, never your local data
+cd frontend && npm test         # `npm run test:watch` re-runs as you edit
+```
+
+Both also run on every pull request and before every deploy. Tests run in a random order each time; the seed is printed, so a failure can be repeated with `--random-seed` (PHPUnit) or `--seed` (Jest).
 
 ## Editing content
 
@@ -153,7 +162,7 @@ Found a vulnerability? Please report it privately through the repo's **Security*
 ## Deployment
 
 Every push to `main`:
-1. runs the checks (lint, types, build, container wiring)
+1. runs the checks (tests, lint, types, build, container wiring) - if any fail, nothing is deployed
 2. builds both images, tagged with the commit
 3. SSHes into the server with a key that can only send that commit ID
 4. `deploy.sh` checks the commit is on `main`, validates the new config, deploys, and rolls back if anything fails

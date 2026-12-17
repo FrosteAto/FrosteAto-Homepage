@@ -24,6 +24,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx tsc --noEmit
       - run: npx eslint .
+      - run: npm test -- --ci
       - run: npm run build
 
   backend:
@@ -36,6 +37,21 @@ jobs:
       APP_SECRET: ci-placeholder-secret
       DATABASE_URL: "postgresql://ci:ci@127.0.0.1:5432/ci?serverVersion=16&charset=utf8"
       DEFAULT_URI: "https://${{ vars.SITE_DOMAIN }}"
+    # Same major version as infra/docker-compose.yml. The test run creates its
+    # own database (ci_test) in here from the migrations.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,7 +70,6 @@ jobs:
       - run: php bin/console lint:yaml config
       - run: php bin/console lint:twig templates
       # Boots the real DI container and checks every service's injected types
-      # match - the closest thing to a smoke test this project has, since there's
-      # no unit/integration test suite.
+      # match.
       - run: php bin/console lint:container
-      - run: php tests/check-photo-metadata-stripper.php
+      - run: php bin/phpunit

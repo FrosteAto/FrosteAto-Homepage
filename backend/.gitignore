@@ -20,3 +20,8 @@
 # Uploaded photo files (local Flysystem storage stand-in for DO Spaces -
 # see ROADMAP.md Phase 2). User content, not source - never committed.
 /public/media/
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
