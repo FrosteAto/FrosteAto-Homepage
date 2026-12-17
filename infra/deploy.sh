@@ -38,6 +38,9 @@ done
 IMAGE_TAG=$sha docker compose -f "$tmp/docker-compose.yml" --project-directory "$DIR" config -q
 docker compose run --rm --no-deps -T -v "$tmp/Caddyfile:/tmp/new.Caddyfile:ro" \
     caddy caddy validate --config /tmp/new.Caddyfile --adapter caddyfile
+# Every deploy brings ~900 MB of images. -a because old ones keep their commit
+# tag, so they never count as dangling; images in use are kept.
+docker image prune -af
 IMAGE_TAG=$sha docker compose -f "$tmp/docker-compose.yml" --project-directory "$DIR" pull
 
 prev=$(cat .deployed-tag 2>/dev/null || echo latest)
@@ -59,4 +62,3 @@ fi
 
 echo "$sha" >.deployed-tag
 logger -t 0brien-deploy "deployed $sha"
-docker image prune -f
