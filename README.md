@@ -14,59 +14,74 @@ My personal site and portfolio: Home, Software Development, Khione, Photography,
 ## How it fits together
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {
+%%{init: {"theme": "base", "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif", "themeVariables": {
   "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
+  "fontSize": "14px",
   "primaryColor": "#f5eed8",
   "primaryTextColor": "#283618",
   "primaryBorderColor": "#8bb862",
-  "lineColor": "#606c38",
-  "secondaryColor": "#f5eed8",
-  "tertiaryColor": "#fefae0",
-  "clusterBkg": "transparent",
-  "clusterBorder": "#d4a373"
-}}}%%
+  "lineColor": "#8a9a5b",
+  "titleColor": "#283618",
+  "edgeLabelBackground": "#f5eed8"
+}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 26, "wrappingWidth": 600, "padding": 12, "subGraphTitleMargin": {"top": 6, "bottom": 10}}}}%%
 flowchart TD
-    VISITOR(("Visitors"))
-    ME(("Me"))
+    VISITOR("<b>Visitors</b><br/>frosteato.com")
+    ADMIN("<b>Me, adding content</b><br/>admin.frosteato.com")
+    PUSH("<b>Me, changing code</b><br/>git push to main")
 
-    subgraph GH["GitHub"]
-        ACTIONS["Actions<br/>checks, then builds images tagged by commit"]
-        GHCR["Container registry"]
+    subgraph EDGE["<b>FRONT DOOR</b>"]
+        CROWDSEC("<b>CrowdSec</b><br/>bans IPs attacking SSH or the<br/>site, plus a shared blocklist")
+        CADDY("<b>Caddy</b><br/>TLS 1.3 only, post-quantum,<br/>strict security headers")
+        CROWDSEC ==> CADDY
     end
 
-    subgraph SERVER["DigitalOcean droplet"]
-        CROWDSEC["CrowdSec<br/>bans IPs that attack SSH or the site"]
-        CADDY["Caddy<br/>TLS 1.3 only, post-quantum key exchange,<br/>strict security headers"]
-        DEPLOY["deploy.sh<br/>commits on main only, rolls back on failure"]
-        FE["Next.js frontend<br/>public pages"]
-        BE["Symfony backend<br/>read-only API + admin panel"]
-        DB[("PostgreSQL")]
-        MEDIA[("Uploaded images<br/>private metadata stripped")]
+    subgraph SHIP["<b>DEPLOYING</b>"]
+        ACTIONS("<b>GitHub Actions</b><br/>runs the checks, then builds<br/>images tagged by commit")
+        DEPLOY("<b>deploy.sh</b><br/>commits on main only,<br/>rolls back on failure")
+        ACTIONS ==>|"SSH key that can only<br/>send a commit ID"| DEPLOY
     end
 
-    BACKUP[("Hetzner Storage Box<br/>nightly encrypted backups")]
-    BLOCKLIST["CrowdSec community blocklist"]
+    subgraph SITE["<b>THE SITE</b>"]
+        direction LR
+        FE("<b>Next.js frontend</b><br/>every public page")
+        BE("<b>Symfony backend</b><br/>admin panel (password + 2FA),<br/>images + read-only API")
+        FE -->|"API, internal<br/>network only"| BE
+    end
 
-    VISITOR -->|"frosteato.com"| CROWDSEC
-    ME -->|"admin.frosteato.com<br/>password + 2FA"| CROWDSEC
-    CROWDSEC --> CADDY
-    CADDY -->|"pages"| FE
-    CADDY -->|"/media and the admin panel"| BE
-    FE -->|"API, internal network only"| BE
-    BE --> DB
-    BE --> MEDIA
+    subgraph DATA["<b>DATA</b>"]
+        DB("<b>PostgreSQL</b><br/>posts, albums,<br/>recipes, music")
+        MEDIA("<b>Uploaded images</b><br/>private metadata<br/>stripped")
+    end
 
-    ME -->|"git push"| ACTIONS
-    ACTIONS --> GHCR
-    ACTIONS -->|"SSH key that can only<br/>send a commit ID"| DEPLOY
-    GHCR -->|"images"| DEPLOY
-    DEPLOY --> FE
-    DEPLOY --> BE
+    STORAGE("<b>Hetzner Storage Box</b><br/>off-site backups, encrypted before they leave")
 
-    DB -. "restic, nightly" .-> BACKUP
-    MEDIA -. "restic, nightly" .-> BACKUP
-    CROWDSEC -. "pulls" .-> BLOCKLIST
+    VISITOR ==> EDGE
+    ADMIN ==> EDGE
+    PUSH ==> SHIP
+    EDGE ==> SITE
+    SHIP ==> SITE
+    SITE --> DATA
+    DATA -.->|"restic, nightly"| STORAGE
+
+    %% Same palette as the Khione server diagram
+    classDef external fill:#f5eed8,stroke:#704d2c,color:#704d2c,stroke-width:1px,stroke-dasharray: 4 3;
+    classDef edgeNode fill:#d8f0f5,stroke:#40c4db,color:#1c5a66,stroke-width:1.5px;
+    classDef shipNode fill:#e6defa,stroke:#5d4799,color:#3d2e63,stroke-width:1.5px;
+    classDef siteNode fill:#e1f0d2,stroke:#8bb862,color:#3c5424,stroke-width:1.5px;
+    classDef dataNode fill:#f6e6b8,stroke:#c9a23d,color:#6b5420,stroke-width:1.5px;
+    class VISITOR,ADMIN,PUSH,STORAGE external
+    class CROWDSEC,CADDY edgeNode
+    class ACTIONS,DEPLOY shipNode
+    class FE,BE siteNode
+    class DB,MEDIA dataNode
+
+    style EDGE fill:#f1fafc,stroke:#40c4db,color:#1c5a66,rx:10,ry:10
+    style SHIP fill:#f6f3fd,stroke:#5d4799,color:#3d2e63,rx:10,ry:10
+    style SITE fill:#f4faee,stroke:#8bb862,color:#3c5424,rx:10,ry:10
+    style DATA fill:#fdf8e8,stroke:#c9a23d,color:#6b5420,rx:10,ry:10
 ```
+
+CrowdSec, Caddy, `deploy.sh`, both apps and the data all run on one DigitalOcean droplet.
 
 ## Run it locally
 
