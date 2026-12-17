@@ -141,7 +141,7 @@ const serverPackages: PackageGroup[] = [
   },
   {
     category: "Networking & firewall",
-    items: ["ufw", "openssh", "avahi", "nss-mdns"],
+    items: ["ufw", "openssh", "avahi", "nss-mdns", "wireguard-tools", "qrencode"],
   },
   {
     category: "System utilities",
@@ -330,7 +330,7 @@ export default function KhionePage() {
               },
               {
                 title: "Remote Access",
-                body: "Enough local tooling for hands-on debugging - terminal, file manager, text editor - plus SSH open for standard remote access, with ufw locked to only the ports each service actually needs.",
+                body: "Enough local tooling for hands-on debugging - terminal, file manager, text editor - plus SSH open for standard remote access, with ufw locked to only the ports each service actually needs. A WireGuard VPN reaches all of it securely from outside the house: add a phone or laptop with a QR code, and a built-in dynamic DNS updater keeps it connecting when your home IP changes.",
               },
             ],
           }}
