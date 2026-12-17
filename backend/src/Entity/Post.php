@@ -18,6 +18,7 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
         new GetCollection(),
         new Get(),
     ],
+    paginationEnabled: false,
     order: ['publishedAt' => 'DESC'],
     normalizationContext: ['groups' => ['post:read']],
     denormalizationContext: ['groups' => ['post:write']],

@@ -100,10 +100,12 @@ final class ContentApiTest extends ApiTestCase
         for ($i = 0; $i < 35; ++$i) {
             $this->em()->persist((new \App\Entity\Photo())->setTitle("p$i")->setAlbum($album));
             $this->em()->persist((new \App\Entity\Recipe())->setTitle("r$i")->setIngredients('x')->setSteps('y')->setKcalPerServing(1)->setPublishedAt(new \DateTimeImmutable('-1 day')));
+            $this->em()->persist((new \App\Entity\Post())->setTitle("b$i")->setBody('x')->setPublishedAt(new \DateTimeImmutable('-1 day')));
         }
         $this->em()->flush();
 
         self::assertCount(35, $this->members('/api/photos'));
         self::assertCount(35, $this->members('/api/recipes'));
+        self::assertCount(35, $this->members('/api/posts'));
     }
 }
