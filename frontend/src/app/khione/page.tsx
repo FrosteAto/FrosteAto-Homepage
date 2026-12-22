@@ -62,12 +62,13 @@ const desktopPackages: PackageGroup[] = [
     items: [
       "krita", "godot", "obs-studio", "audacity", "elisa", "blender", "kdenlive", "libreoffice",
       "gwenview", "mpv", "darktable", "anki", "gimp", "inkscape", "hayase-desktop-bin", "kamoso",
+      "feishin", "jellyfin-desktop",
     ],
   },
   {
     category: "Audio & music production",
     items: [
-      "easyeffects", "calf", "carla", "lsp-plugins", "spicetify-cli", "wine", "wine-mono",
+      "easyeffects", "calf", "carla", "lsp-plugins", "wine", "wine-mono",
       "wine-gecko", "winetricks", "realtime-privileges", "lib32-pipewire", "lib32-libpulse",
       "lib32-alsa-lib", "lib32-alsa-plugins", "sof-firmware",
     ],
@@ -87,7 +88,7 @@ const desktopPackages: PackageGroup[] = [
     category: "Desktop polish & extras",
     items: [
       "kwin-effects-forceblur", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite-git",
-      "discord", "betterdiscord-installer-bin", "betterdiscordctl", "spotify", "konsave",
+      "discord", "betterdiscord-installer-bin", "betterdiscordctl", "konsave",
       "com.usebottles.bottles",
     ],
   },
@@ -119,7 +120,7 @@ const serverPackages: PackageGroup[] = [
       "kwallet-pam", "libsecret", "kdialog",
     ],
   },
-  { category: "Media server", items: ["plex-media-server"] },
+  { category: "Media server", items: ["jellyfin-server", "jellyfin-web", "intel-media-driver"] },
   {
     category: "NAS & file sharing",
     items: ["samba", "cockpit", "cockpit-file-sharing", "cockpit-storaged", "wsdd", "smartmontools"],
@@ -272,7 +273,7 @@ export default function KhionePage() {
               },
               {
                 title: "Creative & Media",
-                body: "Krita, Blender, Kdenlive, OBS Studio, Audacity, and Darktable cover illustration, 3D, video editing, streaming, and photo work.",
+                body: "Krita, Blender, Kdenlive, OBS Studio, Audacity, and Darktable cover illustration, 3D, video editing, streaming, and photo work. Feishin and Jellyfin Desktop play your music, films and shows from a Khione Server.",
               },
               {
                 title: "Music Production",
@@ -280,7 +281,7 @@ export default function KhionePage() {
               },
               {
                 title: "Desktop Polish",
-                body: "KDE Plasma, heavily customised with multiple themes and preset widgets - with Steam, Discord, and Spotify themed in Catppuccin Mocha to match - plus printing and scanning via CUPS and SANE, and Wacom tablet drivers out of the box.",
+                body: "KDE Plasma, heavily customised with multiple themes and preset widgets - with Steam, Discord, Feishin and Jellyfin themed in Catppuccin Mocha to match - plus printing and scanning via CUPS and SANE, and Wacom tablet drivers out of the box.",
               },
             ],
           }}
@@ -306,7 +307,7 @@ export default function KhionePage() {
             topics: [
               {
                 title: "Media",
-                body: "Plex Media Server is installed and enabled from first boot - point it at a library and it's straight into transcoding and streaming.",
+                body: "Jellyfin is installed and enabled from first boot, from the official repos, so it updates with the rest of the system. Point it at a library for films, shows and your own music, with free hardware transcoding. It's LAN + VPN only, and its web player is themed in Catppuccin Mocha to match Khione Desktop.",
               },
               {
                 title: "Photos",
@@ -314,7 +315,7 @@ export default function KhionePage() {
               },
               {
                 title: "Off-site Backups",
-                body: "A daily restic job ships /etc, Home Assistant, and the Immich library off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
+                body: "A daily restic job ships /etc, Home Assistant, the Immich library, and Jellyfin's users, playlists and history off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
               },
               {
                 title: "File Sharing",
