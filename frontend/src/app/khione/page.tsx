@@ -142,7 +142,7 @@ const serverPackages: PackageGroup[] = [
   },
   {
     category: "Networking & firewall",
-    items: ["ufw", "openssh", "avahi", "nss-mdns", "wireguard-tools", "qrencode"],
+    items: ["ufw", "openssh", "avahi", "nss-mdns", "darkhttpd", "wireguard-tools", "qrencode"],
   },
   {
     category: "System utilities",
