@@ -310,12 +310,16 @@ export default function KhionePage() {
                 body: "Jellyfin is installed and enabled from first boot, from the official repos, so it updates with the rest of the system. Point it at a library for films, shows and your own music, with free hardware transcoding. It's LAN + VPN only, and its web player is themed in Catppuccin Mocha to match Khione Desktop.",
               },
               {
+                title: "Downloads",
+                body: "Sonarr, Radarr and Lidarr find new episodes, films and albums, Prowlarr searches torrent sites for them, and qBittorrent downloads them straight into your Jellyfin libraries, with Bazarr adding subtitles and Seerr taking requests from anyone with a Jellyfin account. qBittorrent and Prowlarr go through ProtonVPN behind a kill switch: if the VPN drops, they have no internet at all. One launcher, Set Up Downloads, wires it all together.",
+              },
+              {
                 title: "Photos",
-                body: "Immich runs containerised on :2283 (LAN only) as a self-hosted photo and video library, with its data kept outside the container so it survives reinstalls.",
+                body: "Immich runs containerised on :2283 (LAN only) as a self-hosted photo and video library, with its data kept outside the container so it survives reinstalls. It updates every night, along with the download apps.",
               },
               {
                 title: "Off-site Backups",
-                body: "A daily restic job ships /etc, Home Assistant, the Immich library, and Jellyfin's users, playlists and history off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
+                body: "A daily restic job ships /etc, Home Assistant, the Immich library, Jellyfin's users, playlists and history, and the download apps' settings off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
               },
               {
                 title: "File Sharing",
