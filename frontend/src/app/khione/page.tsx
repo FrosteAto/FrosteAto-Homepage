@@ -311,11 +311,11 @@ export default function KhionePage() {
               },
               {
                 title: "Downloads",
-                body: "Sonarr, Radarr and Lidarr find new episodes, films and albums, Prowlarr searches torrent sites for them, and qBittorrent downloads them straight into your Jellyfin libraries, with Bazarr adding subtitles and Seerr taking requests from anyone with a Jellyfin account. qBittorrent and Prowlarr go through ProtonVPN behind a kill switch: if the VPN drops, they have no internet at all. One launcher, Set Up Downloads, wires it all together.",
+                body: "Sonarr, Radarr and Lidarr find new episodes, films and albums, Prowlarr searches torrent sites for them, and qBittorrent downloads them straight into your Jellyfin libraries, with Bazarr adding subtitles and Seerr taking requests from anyone with a Jellyfin account. qBittorrent and Prowlarr go through ProtonVPN behind a kill switch: if the VPN drops, they have no internet at all. Lidarr can also fall back to YouTube when no site has an album, if you switch that on. One launcher, Set Up Downloads, wires it all together.",
               },
               {
                 title: "Photos",
-                body: "Immich runs containerised on :2283 (LAN only) as a self-hosted photo and video library, with its data kept outside the container so it survives reinstalls. It updates every night, along with the download apps.",
+                body: "Immich runs containerised on :2283 (LAN + VPN only) as a self-hosted photo and video library, with its data kept outside the container so it survives reinstalls. It updates every night, along with the download apps.",
               },
               {
                 title: "Off-site Backups",
