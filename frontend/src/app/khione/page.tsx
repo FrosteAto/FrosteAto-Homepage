@@ -39,13 +39,13 @@ const desktopPackages: PackageGroup[] = [
     category: "Desktop environment & login",
     items: [
       "xorg", "plasma", "plasma-workspace", "greetd", "greetd-tuigreet", "kwallet",
-      "kwallet-pam", "libsecret", "kdialog", "libinput",
+      "kwallet-pam", "libsecret", "libinput",
     ],
   },
   {
     category: "Development",
     items: [
-      "python", "python-markdown", "python-pip", "python-pipx", "python-virtualenv", "php",
+      "python", "python-pip", "python-pipx", "python-virtualenv", "php",
       "composer", "nodejs", "npm", "docker", "docker-compose", "make", "cmake", "git",
       "archiso", "visual-studio-code-bin",
     ],
@@ -87,7 +87,7 @@ const desktopPackages: PackageGroup[] = [
   {
     category: "Desktop polish & extras",
     items: [
-      "kwin-effects-forceblur", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite-git",
+      "kwin-effects-better-blur-dx", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite-git",
       "discord", "betterdiscord-installer-bin", "betterdiscordctl", "konsave",
       "com.usebottles.bottles",
     ],
@@ -117,7 +117,7 @@ const serverPackages: PackageGroup[] = [
     category: "Desktop environment & login",
     items: [
       "xorg", "plasma", "plasma-workspace", "greetd", "greetd-tuigreet", "kwallet",
-      "kwallet-pam", "libsecret", "kdialog",
+      "kwallet-pam", "libsecret",
     ],
   },
   { category: "Media server", items: ["jellyfin-server", "jellyfin-web", "intel-media-driver"] },
@@ -148,8 +148,8 @@ const serverPackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "ark", "fastfetch", "firefox", "git",
-      "partitionmanager", "7zip", "wget", "unzip", "pacman-contrib", "python", "python-markdown",
-      "python-pip", "python-pipx",
+      "partitionmanager", "7zip", "wget", "unzip", "pacman-contrib", "python",
+      "python-pip", "python-pipx", "pyside6",
     ],
   },
   {
@@ -166,14 +166,14 @@ const nodePackages: PackageGroup[] = [
     category: "Desktop environment & login",
     items: [
       "xorg", "plasma", "plasma-workspace", "greetd", "greetd-tuigreet", "kwallet",
-      "kwallet-pam", "libsecret", "kdialog",
+      "kwallet-pam", "libsecret",
     ],
   },
   {
     category: "System utilities",
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "fastfetch", "firefox", "git",
-      "partitionmanager", "7zip", "python", "python-markdown", "python-pip", "python-pipx",
+      "partitionmanager", "7zip", "python", "python-pip", "python-pipx", "pyside6",
     ],
   },
   {
@@ -191,7 +191,8 @@ const ulwPackages: PackageGroup[] = [
   {
     category: "Desktop environment & login",
     items: [
-      "xorg", "xfce4", "greetd", "greetd-tuigreet", "gnome-keyring", "libsecret", "zenity",
+      "xorg", "xfce4", "greetd", "greetd-tuigreet", "gnome-keyring", "libsecret",
+      "python-gobject", "libadwaita",
       "picom", "adw-gtk-theme",
     ],
   },
@@ -201,7 +202,7 @@ const ulwPackages: PackageGroup[] = [
   },
   {
     category: "Development",
-    items: ["python", "python-markdown", "python-pip", "python-pipx", "git", "geany"],
+    items: ["python", "python-pip", "python-pipx", "git", "geany"],
   },
   {
     category: "System utilities",
