@@ -68,8 +68,8 @@ const desktopPackages: PackageGroup[] = [
   {
     category: "Audio & music production",
     items: [
-      "easyeffects", "calf", "carla", "lsp-plugins", "wine", "wine-mono",
-      "wine-gecko", "winetricks", "realtime-privileges", "lib32-pipewire", "lib32-libpulse",
+      "bitwig-studio", "easyeffects", "calf", "carla", "lsp-plugins", "yabridge", "yabridgectl",
+      "pyside6", "wine", "wine-mono", "wine-gecko", "winetricks", "pipewire-jack", "realtime-privileges", "lib32-pipewire", "lib32-libpulse",
       "lib32-alsa-lib", "lib32-alsa-plugins", "sof-firmware",
     ],
   },
@@ -277,7 +277,7 @@ export default function KhionePage() {
               },
               {
                 title: "Music Production",
-                body: "A dedicated setup script configures a Wine prefix specifically for FL Studio and Hatsune Miku V4X & Piapro Studio - sidestepping one of the most painful things to get working on Linux.",
+                body: "Bitwig Studio is installed and ready. Windows-only plugins go in through a small window: drop an installer on it, and the plugin turns up in Bitwig. Hatsune Miku V4X & Piapro Studio have an installer of their own - sidestepping some of the most painful things to get working on Linux.",
               },
               {
                 title: "Desktop Polish",
