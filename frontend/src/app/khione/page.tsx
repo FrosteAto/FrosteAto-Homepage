@@ -87,7 +87,7 @@ const desktopPackages: PackageGroup[] = [
   {
     category: "Desktop polish & extras",
     items: [
-      "kwin-effects-better-blur-dx", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite-git",
+      "kwin-effects-better-blur-dx", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite",
       "discord", "betterdiscord-installer-bin", "betterdiscordctl", "konsave",
       "com.usebottles.bottles",
     ],
