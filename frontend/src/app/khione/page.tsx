@@ -148,7 +148,7 @@ const serverPackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "ark", "fastfetch", "firefox", "git",
-      "partitionmanager", "7zip", "wget", "unzip", "pacman-contrib", "python",
+      "partitionmanager", "7zip", "ffmpeg", "wget", "unzip", "pacman-contrib", "python",
       "python-pip", "python-pipx", "pyside6",
     ],
   },
@@ -258,7 +258,7 @@ export default function KhionePage() {
             role: "Gaming + dev + creative",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~16.7 GB",
+            size: "~34 GB",
             packages: desktopPackages,
             intro: "Where it all began. After one too many rounds of distro-hopping and \
               reinstalling everything from scratch, I programmed my way to a distro with \
@@ -300,7 +300,7 @@ export default function KhionePage() {
             role: "Self-hosted services",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~6.2 GB",
+            size: "~25 GB",
             packages: serverPackages,
             intro: "As the name implies, a server-focused edition. Using Arch Linux as a \
               server is somewhat unconventional, but if you know what you're doing, it \
@@ -354,7 +354,7 @@ export default function KhionePage() {
             role: "Always-on kiosk",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~5.6 GB",
+            size: "~10.5 GB",
             packages: nodePackages,
             intro: "Node is... minimal. Its entire job is to show the Server's dashboard \
               on a dedicated screen - and it shares the same ufw firewall baseline as the \
@@ -384,7 +384,7 @@ export default function KhionePage() {
             role: "Ultra-Lightweight, build-it-yourself",
             de: "Xfce",
             terminal: "kitty",
-            size: "~3.7 GB",
+            size: "~7 GB",
             packages: ulwPackages,
             intro: "Does what it says on the tin. It swaps KDE Plasma for Xfce and comes as \
               a pretty much blank slate - just the bare essentials like a file manager \
