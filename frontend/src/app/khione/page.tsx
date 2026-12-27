@@ -88,7 +88,7 @@ const desktopPackages: PackageGroup[] = [
     category: "Desktop polish & extras",
     items: [
       "kwin-effects-better-blur-dx", "kwin-effect-rounded-corners-git", "kwin-scripts-krohnkite",
-      "discord", "betterdiscord-installer-bin", "betterdiscordctl", "konsave",
+      "discord", "betterdiscord-installer-bin", "betterdiscordctl",
       "com.usebottles.bottles",
     ],
   },
@@ -96,7 +96,7 @@ const desktopPackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "ufw", "nano", "btop", "fastfetch", "flatpak", "kitty", "dolphin", "partitionmanager",
-      "ark", "qbittorrent", "7zip", "curl", "unzip", "firefox",
+      "ark", "qbittorrent", "7zip", "curl", "unzip", "firefox", "pacman-contrib",
     ],
   },
   {
@@ -173,7 +173,7 @@ const nodePackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "fastfetch", "firefox", "git",
-      "partitionmanager", "7zip", "python", "python-pip", "python-pipx", "pyside6",
+      "partitionmanager", "7zip", "pacman-contrib", "python", "python-pip", "python-pipx", "pyside6",
     ],
   },
   {
@@ -206,7 +206,7 @@ const ulwPackages: PackageGroup[] = [
   },
   {
     category: "System utilities",
-    items: ["ufw", "nano", "btop", "flatpak", "kitty", "fastfetch", "firefox", "7zip"],
+    items: ["ufw", "nano", "btop", "flatpak", "kitty", "fastfetch", "firefox", "7zip", "pacman-contrib"],
   },
   {
     category: "Audio & media",
@@ -258,7 +258,7 @@ export default function KhionePage() {
             role: "Gaming + dev + creative",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~34 GB",
+            size: "~25 GB",
             packages: desktopPackages,
             intro: "Where it all began. After one too many rounds of distro-hopping and \
               reinstalling everything from scratch, I programmed my way to a distro with \
@@ -300,7 +300,7 @@ export default function KhionePage() {
             role: "Self-hosted services",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~25 GB",
+            size: "~18.5 GB",
             packages: serverPackages,
             intro: "As the name implies, a server-focused edition. Using Arch Linux as a \
               server is somewhat unconventional, but if you know what you're doing, it \
@@ -354,7 +354,7 @@ export default function KhionePage() {
             role: "Always-on kiosk",
             de: "KDE Plasma",
             terminal: "kitty",
-            size: "~10.5 GB",
+            size: "~7.5 GB",
             packages: nodePackages,
             intro: "Node is... minimal. Its entire job is to show the Server's dashboard \
               on a dedicated screen - and it shares the same ufw firewall baseline as the \
@@ -384,7 +384,7 @@ export default function KhionePage() {
             role: "Ultra-Lightweight, build-it-yourself",
             de: "Xfce",
             terminal: "kitty",
-            size: "~7 GB",
+            size: "~5 GB",
             packages: ulwPackages,
             intro: "Does what it says on the tin. It swaps KDE Plasma for Xfce and comes as \
               a pretty much blank slate - just the bare essentials like a file manager \
