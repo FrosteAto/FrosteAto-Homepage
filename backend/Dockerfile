@@ -1,4 +1,4 @@
-FROM php:8.6.0-fpm-alpine
+FROM php:8.6.1-fpm-alpine
 
 RUN apk add --no-cache \
         nginx \
