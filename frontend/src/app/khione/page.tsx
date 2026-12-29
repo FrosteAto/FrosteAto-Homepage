@@ -96,8 +96,13 @@ const desktopPackages: PackageGroup[] = [
     category: "System utilities",
     items: [
       "ufw", "nano", "btop", "fastfetch", "flatpak", "kitty", "dolphin", "partitionmanager",
-      "ark", "qbittorrent", "7zip", "curl", "unzip", "firefox", "pacman-contrib",
+      "ark", "qbittorrent", "7zip", "curl", "unzip", "firefox", "pacman-contrib", "libnotify",
+      "linux-lts", "power-profiles-daemon", "fwupd",
     ],
+  },
+  {
+    category: "Backups",
+    items: ["restic", "openssh", "fuse2"],
   },
   {
     category: "Fonts & networking",
@@ -108,7 +113,7 @@ const desktopPackages: PackageGroup[] = [
   },
   {
     category: "Security",
-    items: ["arch-audit", "informant", "audit", "aide"],
+    items: ["arch-audit", "informant", "audit"],
   },
 ];
 
@@ -149,7 +154,7 @@ const serverPackages: PackageGroup[] = [
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "ark", "fastfetch", "firefox", "git",
       "partitionmanager", "7zip", "ffmpeg", "wget", "unzip", "pacman-contrib", "python",
-      "python-pip", "python-pipx", "pyside6",
+      "python-pip", "python-pipx", "pyside6", "libnotify",
     ],
   },
   {
@@ -174,6 +179,7 @@ const nodePackages: PackageGroup[] = [
     items: [
       "nano", "btop", "flatpak", "kitty", "dolphin", "fastfetch", "firefox", "git",
       "partitionmanager", "7zip", "pacman-contrib", "python", "python-pip", "python-pipx", "pyside6",
+      "libnotify",
     ],
   },
   {
@@ -184,7 +190,7 @@ const nodePackages: PackageGroup[] = [
     ],
   },
   { category: "Networking & firewall", items: ["ufw", "avahi", "nss-mdns"] },
-  { category: "Security", items: ["arch-audit", "informant", "audit", "aide"] },
+  { category: "Security", items: ["arch-audit", "informant", "audit"] },
 ];
 
 const ulwPackages: PackageGroup[] = [
@@ -206,7 +212,14 @@ const ulwPackages: PackageGroup[] = [
   },
   {
     category: "System utilities",
-    items: ["ufw", "nano", "btop", "flatpak", "kitty", "fastfetch", "firefox", "7zip", "pacman-contrib"],
+    items: [
+      "ufw", "nano", "btop", "flatpak", "kitty", "fastfetch", "firefox", "7zip", "pacman-contrib",
+      "libnotify", "power-profiles-daemon",
+    ],
+  },
+  {
+    category: "Bluetooth & printing",
+    items: ["blueman", "cups", "system-config-printer"],
   },
   {
     category: "Audio & media",
@@ -228,11 +241,11 @@ const ulwPackages: PackageGroup[] = [
   },
   {
     category: "Base system",
-    items: ["sof-firmware"],
+    items: ["linux-lts", "sof-firmware"],
   },
   {
     category: "Security",
-    items: ["arch-audit", "informant", "audit", "aide"],
+    items: ["arch-audit", "informant", "audit"],
   },
 ];
 
@@ -278,11 +291,15 @@ export default function KhionePage() {
               },
               {
                 title: "Music Production",
-                body: "Bitwig Studio is installed and ready. Windows-only plugins go in through a small window: drop an installer on it, and the plugin turns up in Bitwig. Hatsune Miku V4X & Piapro Studio have an installer of their own - sidestepping some of the most painful things to get working on Linux.",
+                body: "Bitwig Studio is installed and ready. Windows-only plugins go in through a small window: drop an installer on it, and the plugin turns up in Bitwig. FL Studio, and Hatsune Miku V4X with Piapro Studio, have installers of their own - sidestepping some of the most painful things to get working on Linux.",
               },
               {
                 title: "Desktop Polish",
                 body: "KDE Plasma, heavily customised with multiple themes and preset widgets - with Steam, Discord, Feishin and Jellyfin themed in Catppuccin Mocha to match - plus printing and scanning via CUPS and SANE, and Wacom tablet drivers out of the box.",
+              },
+              {
+                title: "Backups",
+                body: "Link it to a Khione Server once, and your files go there every day, encrypted. Open them as they were on any of those days, and copy back whatever you need.",
               },
             ],
           }}
@@ -397,6 +414,10 @@ export default function KhionePage() {
               {
                 title: "Still the Khione Treatment",
                 body: "Ultra-Lightweight still has a colour-coded theme made to look as close to the KDE-based flavours as Xfce allows, keeping it both distinct and familiar.",
+              },
+              {
+                title: "Ready to Connect",
+                body: "Bluetooth and printers work out of the box, and laptops get a slider for battery or performance.",
               },
               {
                 title: "Build-It-Yourself",
