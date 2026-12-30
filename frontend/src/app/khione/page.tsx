@@ -61,8 +61,8 @@ const desktopPackages: PackageGroup[] = [
     category: "Creative & media",
     items: [
       "krita", "godot", "obs-studio", "audacity", "elisa", "blender", "kdenlive", "libreoffice",
-      "gwenview", "mpv", "darktable", "anki", "gimp", "inkscape", "hayase-desktop-bin", "kamoso",
-      "feishin", "jellyfin-desktop",
+      "gwenview", "okular", "mpv", "darktable", "anki", "gimp", "inkscape", "hayase-desktop-bin",
+      "kamoso", "feishin", "jellyfin-desktop",
     ],
   },
   {
@@ -95,9 +95,10 @@ const desktopPackages: PackageGroup[] = [
   {
     category: "System utilities",
     items: [
-      "ufw", "nano", "btop", "fastfetch", "flatpak", "kitty", "dolphin", "partitionmanager",
-      "ark", "qbittorrent", "7zip", "curl", "unzip", "firefox", "pacman-contrib", "libnotify",
-      "linux-lts", "power-profiles-daemon", "fwupd",
+      "ufw", "nano", "btop", "fastfetch", "flatpak", "kitty", "dolphin", "ffmpegthumbs",
+      "kdegraphics-thumbnailers", "octopi", "kcalc", "partitionmanager", "ark", "qbittorrent",
+      "7zip", "curl", "unzip", "firefox", "pacman-contrib", "libnotify", "linux-lts",
+      "power-profiles-daemon", "fwupd",
     ],
   },
   {
@@ -136,7 +137,7 @@ const serverPackages: PackageGroup[] = [
   },
   {
     category: "Photos & backups",
-    items: ["docker-compose", "restic", "etckeeper"],
+    items: ["docker-compose", "restic", "fuse2", "etckeeper"],
   },
   {
     category: "Security hardening",
@@ -223,7 +224,7 @@ const ulwPackages: PackageGroup[] = [
   },
   {
     category: "Audio & media",
-    items: ["playerctl", "pipewire-pulse", "wireplumber", "xfce4-pulseaudio-plugin"],
+    items: ["ristretto", "playerctl", "pipewire-pulse", "wireplumber", "xfce4-pulseaudio-plugin"],
   },
   {
     category: "Panel & polish",
@@ -254,7 +255,7 @@ export default function KhionePage() {
     <main className="flex flex-1 flex-col">
       <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-8 lg:px-12">
         <BootWindow
-          tagline="An Arch-based Linux distribution built around a practical, opinionated setup for desktop, server, and kiosk use, focused on ease of setup."
+          tagline="An Arch-based Linux distribution built around a practical, opinionated setup for desktop, server, and kiosk use, focused on ease of setup. One download has all four editions: pick yours in the installer, and it does the rest."
           githubHref="https://github.com/FrosteAto/Khione"
           editions={overview}
         />
@@ -292,6 +293,10 @@ export default function KhionePage() {
               {
                 title: "Music Production",
                 body: "Bitwig Studio is installed and ready. Windows-only plugins go in through a small window: drop an installer on it, and the plugin turns up in Bitwig. FL Studio, and Hatsune Miku V4X with Piapro Studio, have installers of their own - sidestepping some of the most painful things to get working on Linux.",
+              },
+              {
+                title: "Everyday Things",
+                body: "Octopi finds and installs programs from Arch and the AUR, Okular opens PDFs, and Dolphin shows what's in your videos and PDFs before you open them. KDE Connect links your phone at home.",
               },
               {
                 title: "Desktop Polish",
@@ -337,7 +342,7 @@ export default function KhionePage() {
               },
               {
                 title: "Off-site Backups",
-                body: "A daily restic job ships /etc, Home Assistant, the Immich library, Jellyfin's users, playlists and history, and the download apps' settings off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. etckeeper keeps a git history of /etc on top.",
+                body: "A daily restic job ships /etc, Home Assistant, the Immich library, Jellyfin's users, playlists and history, and the download apps' settings off-site to rsync.net, keeping 7 daily, 4 weekly, and 6 monthly snapshots - a one-time launcher walks you through linking your account. If something goes wrong, Restore From Backup puts photos, Home Assistant, Jellyfin, the download apps and more back as they were on an earlier day, and keeps what was there. etckeeper keeps a git history of /etc on top.",
               },
               {
                 title: "File Sharing",
